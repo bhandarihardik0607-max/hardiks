@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Somya</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for body, Pacifico for the greeting -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Anime.js for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        /* Applying custom fonts through CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            perspective: 1000px; /* For 3D tilt effect */
+            background-color: #fddde6; /* Fallback background */
+        }
+
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+        
+        /* Main page should not scroll, but allow overflow for the full page scroll */
+        html, body {
+            height: 100%;
+            overflow: auto;
+            scroll-snap-type: y mandatory;
+        }
+
+        .page-section {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Styling for the background bubbles */
+        .bubble {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Ensure the dodging button doesn't cause horizontal scrollbars */
+        #no-thanks-btn {
+            position: absolute;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        /* Styling for confetti particles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* For the letter-by-letter animation */
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Arrow styles for scroll hint */
+        #scroll-arrow {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Scroll container -->
+    <div id="scroll-container">
+        <!-- Page 1: Main Message -->
+        <section id="page1" class="page-section bg-gradient-to-br from-orange-200 via-rose-200 to-teal-200 p-4">
+            <!-- Background bubble container -->
+            <div id="bubble-container" class="absolute inset-0"></div>
+            <!-- Confetti container -->
+            <div id="confetti-container" class="absolute inset-0 pointer-events-none z-50"></div>
+
+            <!-- Main content card -->
+            <div id="main-card" class="relative w-full max-w-lg bg-white/50 backdrop-blur-xl rounded-2xl shadow-lg p-8 text-center opacity-0 scale-90" style="transform-style: preserve-3d;">
+                <!-- Animated SVG Coffee Cup -->
+                <div id="coffee-icon-container" class="flex justify-center mb-4">
+                    <svg id="coffee-svg" class="w-24 h-24 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                        <path id="cup-path" d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                        <path id="cup-body" d="M2 8h14v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                        <line id="steam1" x1="6" y1="2" x2="6" y2="4"></line>
+                        <line id="steam2" x1="10" y1="2" x2="10" y2="4"></line>
+                        <line id="steam3" x1="14" y1="2" x2="14" y2="4"></line>
+                    </svg>
+                </div>
+
+                <h1 id="greeting" class="font-pacifico text-5xl text-gray-800 mb-4"></h1>
+                <p class="text-gray-700 mb-4 anim-el">I've been thinking about how I approached you, and I feel like I might have come on a bit too strong. I want to sincerely apologize if I made you feel uncomfortable—that was never my intention.</p>
+                <p class="text-gray-700 mb-6 anim-el">To be clear, I was just hoping we could be friends. I'd love to just chat sometime, with absolutely no pressure.</p>
+                <p class="text-gray-600 text-right mt-8 anim-el">- Hardik</p>
+                
+                <div class="relative flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 anim-el">
+                    <a id="friendship-btn" href="https://wa.me/918302153208?text=Hey%2C%20Hardik!" target="_blank" class="action-btn w-full sm:w-auto bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-md">
+                        Start with Friendship
+                    </a>
+                    <button id="need-time-btn" class="action-btn w-full sm:w-auto bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-md">
+                        I need some time
+                    </button>
+                    <button id="no-thanks-btn" class="w-full sm:w-auto bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-6 rounded-lg shadow-md">
+                        No thanks
+                    </button>
+                </div>
+            </div>
+             <!-- Scroll down arrow hint -->
+            <div id="scroll-arrow" class="opacity-0">
+                <svg class="w-8 h-8 text-white animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </section>
+
+        <!-- Page 2: A Little More... -->
+        <section id="page2" class="page-section bg-gradient-to-tr from-teal-200 via-indigo-200 to-purple-300 p-8 flex-col text-center">
+            <div class="max-w-2xl">
+                <h2 id="page2-title" class="text-5xl font-bold text-white mb-6 opacity-0">Just one more thing...</h2>
+                <div id="star-container" class="relative h-48 w-full mb-6">
+                    <!-- Star animations will be injected here -->
+                </div>
+                <p id="page2-p1" class="text-white/80 text-lg mb-4 opacity-0">I believe friendships can start in the most unexpected ways. They're about sharing laughs over silly things, being there for each other, and just enjoying the simple moments.</p>
+                <p id="page2-p2" class="text-white/80 text-lg mb-8 opacity-0">No expectations, no agenda. Just a simple, genuine connection. If you're open to that, I am too.</p>
+                <a id="final-cta" href="https://wa.me/918302153208?text=Okay%2C%20let's%20give%20friendship%20a%20try%2C%20Hardik." target="_blank" class="action-btn bg-white/30 hover:bg-white/50 text-white font-bold py-4 px-8 rounded-full transition-all transform hover:scale-110 shadow-lg opacity-0">
+                    Let's give it a try
+                </a>
+            </div>
+        </section>
+    </div>
+
+
+    <script>
+        // Using window.onload ensures that all assets (like SVGs) are fully loaded and rendered
+        // before the script tries to measure or animate them, which fixes the error.
+        window.onload = () => {
+            const mainCard = document.getElementById('main-card');
+            const needTimeBtn = document.getElementById('need-time-btn');
+            const noThanksBtn = document.getElementById('no-thanks-btn');
+            const friendshipBtn = document.getElementById('friendship-btn');
+            const coffeeIcon = document.getElementById('coffee-icon-container');
+            const scrollContainer = document.getElementById('scroll-container');
+
+            // --- ANIMATION #1: Background Bubbles ---
+            const bubbleContainer = document.getElementById('bubble-container');
+            const createBubble = () => {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 60 + 20;
+                bubble.style.width = `${size}px`; bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.bottom = `-${size}px`;
+                bubbleContainer.appendChild(bubble);
+                anime({ targets: bubble, translateY: `-${window.innerHeight + size}px`, translateX: `${(Math.random() - 0.5) * 200}px`, scale: [1, Math.random() * 0.5 + 0.5], opacity: [0.8, 0], duration: Math.random() * 10000 + 15000, easing: 'linear', complete: () => bubble.remove() });
+            };
+            setInterval(createBubble, 500);
+
+            // --- ANIMATION #2: Card Tilt on Mouse Move ---
+            document.getElementById('page1').addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e; const { width, height, left, top } = mainCard.getBoundingClientRect();
+                const x = clientX - left; const y = clientY - top;
+                const rotateX = (y / height - 0.5) * -15; const rotateY = (x / width - 0.5) * 15;
+                anime({ targets: mainCard, rotateX: rotateX, rotateY: rotateY, scale: 1.03, duration: 300, easing: 'easeOutSine' });
+            });
+             document.getElementById('page1').addEventListener('mouseleave', () => anime({ targets: mainCard, rotateX: 0, rotateY: 0, scale: 1, duration: 500, easing: 'easeOutExpo' }));
+
+            // --- ANIMATION #3: Letter-by-letter Greeting ---
+            const greetingText = "Hey Somya,"; const greetingEl = document.getElementById('greeting');
+            greetingText.split('').forEach(char => {
+                const span = document.createElement('span'); span.className = 'letter'; span.textContent = char === ' ' ? '\u00A0' : char; greetingEl.appendChild(span);
+            });
+
+            // --- PAGE 1 LOAD SEQUENCE (Animations #4, 5, 6, 7) ---
+            const tl = anime.timeline({ easing: 'easeOutExpo', duration: 1000 });
+            tl.add({ targets: '#main-card', opacity: [0, 1], scale: [0.9, 1] })
+            .add({ targets: '#cup-path, #cup-body', strokeDashoffset: [anime.setDashoffset, 0], duration: 1200, delay: 200 }, '-=500')
+            .add({ targets: '#steam1, #steam2, #steam3', strokeDashoffset: [anime.setDashoffset, 0], duration: 500, delay: anime.stagger(100) }, '-=600')
+            .add({ targets: '#greeting .letter', opacity: [0, 1], translateY: [20, 0], delay: anime.stagger(50) }, '-=1000')
+            .add({ targets: '.anim-el', translateY: [20, 0], opacity: [0, 1], delay: anime.stagger(150) }, '-=800')
+            .add({ targets: '#scroll-arrow', opacity: [0, 0.7], translateY: [-20, 0] }, '-=500') // ANIMATION #7: Fade in scroll arrow
+            .add({ targets: mainCard, complete: () => { loopingSteam(); pulseIcon(); }}); // Animations #8, #9
+
+            function loopingSteam() { /* ANIMATION #8 */ anime({ targets: '#steam1, #steam2, #steam3', translateY: [0, -10, 0], opacity: [1, 0, 1], duration: 2500, delay: anime.stagger(200), loop: true, easing: 'easeInOutSine' }); }
+            function pulseIcon() { /* ANIMATION #9 */ anime({ targets: coffeeIcon, scale: [1, 1.05, 1], duration: 3000, loop: true, easing: 'easeInOutQuad' }); }
+
+            // --- ANIMATION #10: Button Wiggle on Hover ---
+            document.querySelectorAll('.action-btn').forEach(btn => btn.addEventListener('mouseenter', () => anime({ targets: btn, rotate: [-2, 2, -2, 2, 0], duration: 300, easing: 'easeInOutSine' })));
+
+            // --- ANIMATION #11: Confetti Cannon on Click ---
+            const confettiContainer = document.getElementById('confetti-container');
+            const createConfetti = (e) => {
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div'); confetti.className = 'confetti';
+                    const colors = ['#f9a8d4', '#6ee7b7', '#fde047', '#93c5fd'];
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = `${e.clientX}px`; confetti.style.top = `${e.clientY}px`;
+                    confettiContainer.appendChild(confetti);
+                    anime({ targets: confetti, translateX: anime.random(-250, 250), translateY: anime.random(-250, 250), scale: [1, 0], opacity: [1, 0], rotate: anime.random(-360, 360), duration: anime.random(1000, 2000), easing: 'easeOutExpo', complete: () => confetti.remove() });
+                }
+            };
+            friendshipBtn.addEventListener('click', createConfetti);
+
+            // "I need some time" button functionality
+            needTimeBtn.addEventListener('click', () => {
+                anime({ targets: needTimeBtn, scale: [1, 0.9, 1], duration: 300, easing: 'easeOutExpo', complete: () => {
+                    const message = encodeURIComponent("I need some time, Hardik. Please understand.");
+                    window.open(`https://wa.me/918302153208?text=${message}`, '_blank');
+                }});
+            });
+            
+            // --- ANIMATION #12: "No thanks" Dodging Button ---
+            const moveButton = () => {
+                const btnRect = noThanksBtn.getBoundingClientRect(); const maxX = window.innerWidth - btnRect.width; const maxY = window.innerHeight - btnRect.height;
+                let newX = Math.random() * maxX; let newY = Math.random() * maxY;
+                anime({ targets: noThanksBtn, left: newX, top: newY, scale: [1, 1.2, 1], rotate: anime.random(-45, 45), duration: 500, easing: 'easeOutElastic(1, .8)' });
+            };
+            noThanksBtn.addEventListener('mouseover', moveButton); noThanksBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+            // --- PAGE 2 ANIMATIONS ---
+            let page2Animated = false;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !page2Animated) {
+                        page2Animated = true;
+                        runPage2Animations();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(document.getElementById('page2'));
+
+            function runPage2Animations() {
+                // ANIMATION #13: Shooting Stars
+                const starContainer = document.getElementById('star-container');
+                for (let i = 0; i < 20; i++) {
+                    const star = document.createElement('div');
+                    star.style.position = 'absolute'; star.style.width = '2px'; star.style.height = '2px'; star.style.backgroundColor = 'white'; star.style.borderRadius = '50%';
+                    starContainer.appendChild(star);
+                    anime({ targets: star, left: `${Math.random()*100}%`, top: `${Math.random()*100}%`, opacity: [1, 0], scale: [1, 2.5], translateX: anime.random(-100, 100), translateY: anime.random(-100, 100), duration: anime.random(800, 1500), delay: anime.random(0, 1000), loop: true, easing: 'easeOutExpo' });
+                }
+
+                // ANIMATION #14, 15, 16, 17: Text and Button Fade-in
+                const page2Tl = anime.timeline({ easing: 'easeOutExpo', duration: 1200 });
+                page2Tl.add({ targets: '#page2-title', opacity: [0, 1], translateY: [20, 0] })
+                .add({ targets: '#page2-p1', opacity: [0, 1], translateY: [20, 0] }, '-=800')
+                .add({ targets: '#page2-p2', opacity: [0, 1], translateY: [20, 0] }, '-=800')
+                .add({ targets: '#final-cta', opacity: [0, 1], scale: [0.8, 1] }, '-=600');
+            }
+        };
+    </script>
+</body>
+</html>
+
